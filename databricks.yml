@@ -96,9 +96,10 @@ targets:
       meta_pg_host: ep-aged-cell-d8guvji9.database.us-east-2.cloud.databricks.com
       meta_pg_token_key: meta_pg_token_dev
       secret_scope: netsuite_ingestion_dev
-      # daily dev run at 05:30 UTC, after the generator (05:00); unpaused (owner decision 2026-10-01)
+      # daily dev run at 05:30 UTC, after the generator (05:00). Unpaused 2026-10-01; every dev schedule PAUSED by
+      # the owner 2026-12-09 (all scheduled runs failed with INTERNAL_ERROR). Unpause only with the owner's OK.
       daily_cron: "0 30 5 * * ?"
-      schedule_pause_status: "UNPAUSED"
+      schedule_pause_status: "PAUSED"
       wake_lakebase_endpoints: "true"
     resources:
       jobs:
@@ -114,7 +115,7 @@ targets:
           schedule:
             quartz_cron_expression: "0 0 5 * * ?"
             timezone_id: UTC
-            pause_status: UNPAUSED
+            pause_status: PAUSED
           max_concurrent_runs: 1
           queue:
             enabled: true
@@ -175,7 +176,7 @@ targets:
           schedule:
             quartz_cron_expression: "0 0 8 ? * SUN"
             timezone_id: UTC
-            pause_status: UNPAUSED
+            pause_status: PAUSED
           email_notifications:
             on_failure:
               - ${var.notification_email}
@@ -219,7 +220,7 @@ targets:
           schedule:
             quartz_cron_expression: "0 30 7 * * ?"
             timezone_id: UTC
-            pause_status: UNPAUSED
+            pause_status: PAUSED
           email_notifications:
             on_failure:
               - ${var.notification_email}
@@ -259,7 +260,7 @@ targets:
           schedule:
             quartz_cron_expression: "0 15 7 * * ?"
             timezone_id: UTC
-            pause_status: UNPAUSED
+            pause_status: PAUSED
           email_notifications:
             on_failure:
               - ${var.notification_email}
@@ -288,7 +289,7 @@ targets:
           schedule:
             quartz_cron_expression: "0 45 7,8 * * ?"
             timezone_id: UTC
-            pause_status: UNPAUSED
+            pause_status: PAUSED
           email_notifications:
             on_failure:
               - ${var.notification_email}
