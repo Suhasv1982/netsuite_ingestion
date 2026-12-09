@@ -96,9 +96,10 @@ def test_bundle_dev_jobs_run_as_dq_agent_and_the_deployer():
     assert rec["run_as"] == {"service_principal_name": "${var.dq_agent_sp}"}
     assert "run_as" not in val                       # the deploying identity (ci-dev), which SETs ROLE aidq_validator
     # weekly, Sundays, outside the daily 05:00-07:00 window; the validator after the agent (owner, 2026-10-15)
-    assert rec["schedule"] == {"quartz_cron_expression": "0 0 8 ? * SUN", "timezone_id": "UTC", "pause_status": "UNPAUSED"}
+    # all dev schedules PAUSED by the owner 2026-12-09
+    assert rec["schedule"] == {"quartz_cron_expression": "0 0 8 ? * SUN", "timezone_id": "UTC", "pause_status": "PAUSED"}
     # daily 07:45 (after schema_drift 07:30) and 08:45 (after the Sunday dq_recommender)
-    assert val["schedule"]["quartz_cron_expression"] == "0 45 7,8 * * ?" and val["schedule"]["pause_status"] == "UNPAUSED"
+    assert val["schedule"]["quartz_cron_expression"] == "0 45 7,8 * * ?" and val["schedule"]["pause_status"] == "PAUSED"
     assert rec["email_notifications"] == val["email_notifications"] == {"on_failure": ["${var.notification_email}"]}
     assert rec["parameters"] == [{"name": "write", "default": "true"},
                                  {"name": "trace_experiment", "default": "/Shared/aidq/dq_recommender"}]
